@@ -38,12 +38,18 @@ function list(q: Queue): string {
   return `${q.orders.length} pending work order(s), auto ${q.isAuto ? 'on' : 'off'}:\n${rows.join('\n')}`
 }
 
+/**
+ * Sends the next order. The engine refuses a submit made inside a command.run
+ * hook (it would wait on the turn the hook holds), so the send goes out from a
+ * timer just after the hook returns and queues for when the session is idle.
+ */
 async function runNext($: EngineInterface): Promise<string> {
   const q = await read($, queue)
   const order = q.orders.find(o => o.id !== q.runningId)
   if (order === undefined) return 'No pending work orders to run.'
   await save($, cur => ({ ...cur, runningId: order.id }))
-  void $.prompt.submit({ text: `[Work order] ${order.text}` })
+  const text = `[Work order] ${order.text}`
+  $.clock.after(0, () => $.prompt.submit({ text }))
   return `Sending work order: ${order.text}`
 }
 
