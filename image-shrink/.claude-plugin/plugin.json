@@ -1,0 +1,1 @@
+{ "name": "image-shrink", "version": "0.1.0", "description": "Shrinks large images before Claude reads them, to save tokens", "types": "./types/index.d.ts" }

@@ -1,0 +1,1 @@
+{ "name": "cache-countdown", "version": "0.1.0", "description": "Counts down until the prompt cache expires, in a band above the prompt and the status line", "types": "./types/index.d.ts" }

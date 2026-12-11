@@ -1,0 +1,1 @@
+{ "name": "pending-work-orders", "version": "0.1.0", "description": "A queue of work orders: add with /wo, see them above the prompt, run them one by one or automatically", "types": "./types/index.d.ts" }

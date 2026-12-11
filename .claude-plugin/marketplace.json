@@ -1,0 +1,9 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "maxxlifemall-netizen" },
+  "plugins": [
+    { "name": "cache-countdown", "source": "./cache-countdown", "description": "Counts down until the prompt cache expires" },
+    { "name": "pending-work-orders", "source": "./pending-work-orders", "description": "A queue of work orders: add with /wo, run one by one or automatically" },
+    { "name": "image-shrink", "source": "./image-shrink", "description": "Shrinks large images before Claude reads them, to save tokens" }
+  ]
+}
